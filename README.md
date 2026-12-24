@@ -118,6 +118,56 @@ Thanks to ogrady
   <tr><td>Test</td><td>0x43f</td><td>CEC test</td></tr>
 </table>
 
+### HT-R530 receiver
+
+Thanks to John Wohlers.
+
+The following RI commands were experimentally verified on an Onkyo
+HT-R530 AV receiver using an ESP32-C3 SuperMini, BSS138 bidirectional
+logic level shifter, 3.5 mm mono cable, and ESPHome's native Onkyo
+RI transmitter.
+
+| Action | Command | Notes |
+| --- | --- | --- |
+| Input CD | `0x020` | Selects CD |
+| Input TAPE | `0x070` | Selects TAPE |
+| Input DVD | `0x120` | Selects DVD |
+| Input VIDEO 2 | `0x1A0` | Selects VIDEO 2 |
+| Volume Up | `0x1A2` | VIDEO 2 only |
+| Volume Down | `0x1A3` | VIDEO 2 only |
+| Mute | `0x1A4` | VIDEO 2 only |
+| Unmute | `0x1A5` | VIDEO 2 only |
+| Power OFF | `0x1AE` | VIDEO 2 only |
+| Power ON | `0x1AF` | VIDEO 2 only |
+
+#### Testing notes
+
+- Power, volume, and mute commands only responded when VIDEO 2
+  was selected. They did not respond on the other tested inputs,
+  including VIDEO 1 and VIDEO 3.
+- Power cycling preserved the previously selected VIDEO 2 input.
+- No absolute volume-setting command was identified.
+
+#### Negative test results
+
+The following experimental commands produced no observable response:
+
+| Codes | Intended test |
+| --- | --- |
+| `0x022`, `0x023` | CD volume control |
+| `0x024`, `0x025` | CD mute/unmute |
+| `0x122`, `0x123` | DVD volume control |
+| `0x124`, `0x125` | DVD mute/unmute |
+| `0x190` | Possible VIDEO 1 selection |
+| `0x1B0` | Possible VIDEO 3 selection |
+| `0x170` | Alternate input selection |
+
+Receive-only testing using ESPHome's Onkyo RI decoder and raw
+signal logging did not capture any RI traffic during infrared
+remote or front-panel operation. The receive circuit was not
+independently validated, so this is not conclusive evidence that
+the receiver does not transmit RI messages.
+
 ### HT-R340 receiver
 
 Tested model: **Onkyo HT-R340**.
